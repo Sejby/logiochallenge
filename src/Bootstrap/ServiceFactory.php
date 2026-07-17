@@ -7,16 +7,15 @@ namespace App\Bootstrap;
 use App\Cache\CacheInterface;
 use App\Cache\FileCache;
 use App\Cache\RedisCache;
-use App\Config\CacheBackend;
-use App\Config\CounterBackend;
-use App\Config\DatabaseBackend;
+use App\Enum\CacheBackend;
+use App\Enum\CounterBackend;
+use App\Enum\DatabaseBackend;
 use App\Controller\ProductController;
 use App\Counter\FileHitCounter;
 use App\Counter\HitCounterInterface;
 use App\Counter\RedisHitCounter;
-use App\Database\DatabaseDriverInterface;
-use App\Database\ElasticSearchDriver;
-use App\Database\MySqlDriver;
+use App\Database\IElasticSearchDriver;
+use App\Database\IMySQLDriver;
 use App\Service\ProductService;
 
 final class ServiceFactory
@@ -26,6 +25,8 @@ final class ServiceFactory
      */
     public function __construct(
         private readonly array $config,
+        private readonly IElasticSearchDriver $elasticSearchDriver,
+        private readonly IMySQLDriver $mySqlDriver,
     ) {
     }
 
@@ -40,11 +41,11 @@ final class ServiceFactory
         );
     }
 
-    private function createDatabaseDriver(): DatabaseDriverInterface
+    private function createDatabaseDriver(): IElasticSearchDriver|IMySQLDriver
     {
         return match (DatabaseBackend::from($this->config['database'])) {
-            DatabaseBackend::ElasticSearch => new ElasticSearchDriver(),
-            DatabaseBackend::MySql => new MySqlDriver(),
+            DatabaseBackend::ElasticSearch => $this->elasticSearchDriver,
+            DatabaseBackend::MySql => $this->mySqlDriver,
         };
     }
 

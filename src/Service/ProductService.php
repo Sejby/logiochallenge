@@ -6,16 +6,16 @@ namespace App\Service;
 
 use App\Cache\CacheInterface;
 use App\Counter\HitCounterInterface;
-use App\Database\DatabaseDriverInterface;
+use App\Database\IElasticSearchDriver;
+use App\Database\IMySQLDriver;
 
 final class ProductService
 {
     public function __construct(
-        private readonly DatabaseDriverInterface $database,
+        private readonly IElasticSearchDriver|IMySQLDriver $database,
         private readonly CacheInterface $cache,
         private readonly HitCounterInterface $hitCounter,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>
