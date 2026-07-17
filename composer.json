@@ -1,0 +1,17 @@
+{
+    "name": "challenge/product-lookup",
+    "description": "Product detail lookup with switchable database source, cache and hit counter",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-redis": "Needed for RedisCache and RedisHitCounter"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
